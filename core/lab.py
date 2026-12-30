@@ -1,13 +1,23 @@
 """umbral lab up / down: turns the practice machine on or off with Docker."""
 
 import os
-import shutil
 import subprocess
+
+from .system import docker_packages, install_command
+
+
+def has_compose():
+    """Asks Docker for its "compose" part, which some systems install separately."""
+    try:
+        return subprocess.run(["docker", "compose", "version"], capture_output=True).returncode == 0
+    except FileNotFoundError:
+        return False
 
 
 def switch(action, compose_file):
-    if not shutil.which("docker"):
-        print("Docker is missing: sudo pacman -S --needed docker docker-compose")
+    if not has_compose():
+        print("Docker or Docker Compose is missing. To install both:")
+        print("  " + install_command(docker_packages()))
         return 1
     command = ["docker", "compose", "-f", str(compose_file), action]
     if action == "up":

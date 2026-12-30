@@ -23,6 +23,6 @@ body:
     attributes:
       label: System
       description: Your distribution and the output of `python3 --version`.
-      placeholder: Arch Linux, Python 3.14
+      placeholder: Kali 2026.4, Python 3.13
     validations:
       required: true

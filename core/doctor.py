@@ -6,10 +6,11 @@ from checks.nuclei import TEMPLATES
 
 from .permission import NotAllowed, read_allowed
 from .screen import paint
+from .system import install_command
 
 FIXES = {
-    "nmap": "sudo pacman -S --needed nmap",
-    "smbclient": "sudo pacman -S --needed smbclient",
+    "nmap": install_command("nmap"),
+    "smbclient": install_command("smbclient"),
     "ffuf": "bash install.sh",
     "nuclei": "bash install.sh",
 }

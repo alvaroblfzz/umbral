@@ -24,17 +24,16 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python3 -m unittest
-      - run: shellcheck install.sh lab/start.sh tests/check-lab.sh
+      - run: shellcheck install.sh lab/start.sh tests/check-lab.sh tests/try-system.sh
 
-  lab:
+  # A clean copy of each supported Linux: packages, installer, lab and real scan.
+  systems:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["archlinux:latest", "kalilinux/kali-rolling", "ubuntu:24.04", "debian:13"]
     steps:
       - uses: actions/checkout@v4
-      - name: Install what pacman would install on Arch
-        run: sudo apt-get update && sudo apt-get install -y nmap smbclient
-      - run: bash install.sh
-      - run: umbral lab up
-      - run: bash tests/check-lab.sh
-      - run: umbral lab down
-        if: always()
+      - run: bash tests/try-system.sh "${{ matrix.image }}"

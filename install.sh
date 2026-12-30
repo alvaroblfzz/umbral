@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sets up Umbral on Arch Linux. Use: bash install.sh
+# Sets up Umbral on Arch, Kali, Ubuntu or Debian. Use: bash install.sh
 # Downloads ffuf and Nuclei from their official pages and creates the "umbral" command.
 set -euo pipefail
 
@@ -23,14 +23,21 @@ if [ "$(uname -m)" != "x86_64" ]; then
     exit 1
 fi
 
-# 1. Programs that are installed with pacman.
+# 1. Programs that come from the system's own repositories.
 missing=""
 for program in python3 nmap smbclient git curl unzip tar; do
     command -v "$program" > /dev/null || missing="$missing $program"
 done
 if [ -n "$missing" ]; then
     echo "These programs are missing:$missing"
-    echo "Install them with pacman (see the README) and run this again."
+    # Package names are the program names, except for Python on Arch.
+    if command -v pacman > /dev/null; then
+        echo "Install them and run this again:  sudo pacman -S --needed${missing/python3/python}"
+    elif command -v apt > /dev/null; then
+        echo "Install them and run this again:  sudo apt install$missing"
+    else
+        echo "Install them with your package manager and run this again."
+    fi
     exit 1
 fi
 
