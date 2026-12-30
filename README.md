@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/alvaroblfzz/umbral/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/alvaroblfzz/umbral/actions/workflows/tests.yml/badge.svg"></a>
-  <img alt="Platform: Linux" src="https://img.shields.io/badge/platform-Linux%20(Arch)-4ea1ff">
+  <img alt="Platform: Arch, Kali, Ubuntu or Debian" src="https://img.shields.io/badge/platform-Arch%20%C2%B7%20Kali%20%C2%B7%20Ubuntu%20%C2%B7%20Debian-4ea1ff">
   <img alt="Python 3.11 or later, no libraries" src="https://img.shields.io/badge/python-3.11%2B%20%C2%B7%20no%20libraries-f5b94a">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 </p>
@@ -53,35 +53,73 @@ three minutes.*
 
 ## Quick start
 
-You need **Arch Linux** (a virtual machine is fine). Every command goes in its terminal.
+You need a 64-bit Linux: **Arch**, **Kali**, **Ubuntu** or **Debian**. A virtual machine is
+fine, and it is the way to use it from Windows. Every command goes in its terminal.
 
 ```mermaid
 flowchart LR
-  A["<b>1 · Get it</b><br/>git clone"] --> B["<b>2 · Install it</b><br/>pacman and<br/>install.sh"]
+  A["<b>1 · Programs</b><br/>pacman or apt"] --> B["<b>2 · Umbral</b><br/>git clone and<br/>install.sh"]
   B --> C["<b>3 · Practise</b><br/>turn on the lab<br/>and scan it"]
   C --> D["<b>4 · Use it</b><br/>allow an IP<br/>and scan it"]
 ```
 
-**1. Get it.**
+**1. Install the programs it needs.** Only the block for your system:
+
+<details open>
+<summary><b>Arch Linux</b></summary>
+
+```bash
+sudo pacman -S --needed python nmap smbclient git curl unzip docker docker-compose
+```
+
+If it gives a 404 error, see [If something fails](docs/getting-started.md#8-if-something-fails).
+
+</details>
+
+<details open>
+<summary><b>Kali Linux</b></summary>
+
+```bash
+sudo apt update
+sudo apt install python3 nmap smbclient git curl unzip docker.io docker-compose
+```
+
+</details>
+
+<details open>
+<summary><b>Ubuntu</b> (24.04 or later)</summary>
+
+```bash
+sudo apt update
+sudo apt install python3 nmap smbclient git curl unzip docker.io docker-compose-v2
+```
+
+</details>
+
+<details open>
+<summary><b>Debian</b> (13 or later)</summary>
+
+```bash
+sudo apt update
+sudo apt install python3 nmap smbclient git curl unzip docker.io docker-compose
+```
+
+If it says `sudo: command not found` or that you are not in the sudoers file, see
+[If something fails](docs/getting-started.md#8-if-something-fails).
+
+</details>
+
+**2. Install Umbral.** From here on, everything is the same on the four systems:
 
 ```bash
 git clone https://github.com/alvaroblfzz/umbral.git ~/umbral
 cd ~/umbral
-```
-
-While the repository is private, `git clone` needs your GitHub account:
-[how to clone it](docs/getting-started.md#2-get-the-code).
-
-**2. Install it.** First the programs from Arch's own repositories, then Umbral:
-
-```bash
-sudo pacman -S --needed python nmap smbclient git curl unzip docker docker-compose
 bash install.sh
 ```
 
 Run `install.sh` **without** `sudo`. It ends by checking everything, and each line should
-say `[OK]`. If `pacman` gives a 404 error, see
-[If something fails](docs/getting-started.md#8-if-something-fails).
+say `[OK]`. While the repository is private, `git clone` needs your GitHub account:
+[how to clone it](docs/getting-started.md#2-get-the-code).
 
 **3. Practise.** Turn on Docker and the practice machine, and scan it:
 
@@ -217,7 +255,7 @@ and only your own computer can reach it.
 
 ```mermaid
 flowchart LR
-  subgraph PC["Your Arch Linux"]
+  subgraph PC["Your Linux"]
     U["<b>umbral</b>"]
     subgraph NET["Docker network 172.30.99.0/24, no Internet"]
       T["<b>umbral-target</b><br/>172.30.99.10"]
@@ -237,9 +275,9 @@ flowchart LR
 
 | | What you need |
 |---|---|
-| System | Arch Linux, 64-bit Intel or AMD. On other distributions the tool works, but you install the packages with your own package manager |
-| From `pacman` | `python` (3.11 or later), `nmap`, `smbclient`, `git`, `curl`, `unzip` |
-| Only for the lab | `docker` and `docker-compose` |
+| System | **Arch**, **Kali**, **Ubuntu** 24.04 or later, or **Debian** 13 or later, on 64-bit Intel or AMD. On Windows or macOS, inside a virtual machine with one of them |
+| From `pacman` or `apt` | Python 3.11 or later, `nmap`, `smbclient`, `git`, `curl`, `unzip` |
+| Only for the lab | Docker and Docker Compose 2. The package names change: Arch `docker docker-compose`, Ubuntu `docker.io docker-compose-v2`, Kali and Debian `docker.io docker-compose` |
 | Installed by `install.sh` | **ffuf 2.3.0** and **Nuclei 3.11.1**, from their official GitHub releases, and the Nuclei templates |
 | Python libraries | None |
 
@@ -271,13 +309,14 @@ Every decision, explained in plain words: [docs/how-it-works.md](docs/how-it-wor
 |---|---|---|
 | **Unit tests** | An IP without permission is never accepted, each tool's output is read well, a machine's text cannot run commands or change your terminal, the colours and the saved results | [tests](.github/workflows/tests.yml), on every change |
 | **Shell scripts** | `install.sh` and the others, with ShellCheck | the same |
-| **Real scan** | Installs Umbral, turns on the lab, scans it and checks that every planted flaw is found | the same |
+| **Real scan on each system** | On a clean Arch, Kali, Ubuntu and Debian: installs the packages of this README and Umbral, turns on the lab, scans it with every tool and checks that every planted flaw is found | the same |
 
 To run them yourself, in `~/umbral`:
 
 ```bash
 python3 -m unittest                  # unit tests: seconds, no network
 bash tests/check-lab.sh              # real scan: minutes, with the lab on
+sudo bash tests/try-system.sh debian:13   # everything, on a clean copy of another system
 ```
 
 ## Repository layout
@@ -294,11 +333,12 @@ bash tests/check-lab.sh              # real scan: minutes, with the lab on
 │   ├── screen.py           # cleans texts, colours and tables
 │   ├── results.py          # saves and reads results.json and report.md
 │   ├── doctor.py           # umbral check
+│   ├── system.py           # the install command of each Linux
 │   └── lab.py              # umbral lab up / down
 ├── checks/                 # one file per check: nmap, ftp, smb, web, ffuf, nuclei
 ├── wordlists/paths.txt     # the names ffuf tries
 ├── lab/                    # the practice machine (Docker)
-├── tests/                  # unit tests and the real scan of the lab
+├── tests/                  # unit tests, the real scan and the test of each system
 ├── docs/                   # guides and images
 └── .github/                # automatic tests, issue and pull request templates
 ```
@@ -321,8 +361,9 @@ What has been proven, and how:
 
 | Part | State |
 |---|---|
-| **This version, on Ubuntu 24.04** | Installed with `install.sh` as a normal user, and the whole lab scanned with every tool: all the planted flaws were found |
-| **On Arch Linux** | The previous version (same checks, before the colours and the new commands) was installed and scanned the whole lab with no errors. This version has not been run on Arch yet |
+| **Arch, Kali, Ubuntu 24.04 and Debian 13** | On a clean copy of each one, in a container: packages, `install.sh` as a normal user, and the whole lab scanned with every tool. All the planted flaws were found |
+| **A real Arch Linux** | The first version, before the colours and the new commands, was installed on a virtual machine and scanned the whole lab with no errors |
+| **Kali, Ubuntu and Debian on a computer or virtual machine** | Not tried yet: only in containers, where Docker is started by hand instead of with `systemctl` |
 | **Hack The Box machines** | Not tried yet |
 
 It is a small tool on purpose. [AutoRecon](https://github.com/Tib3rius/AutoRecon) does much

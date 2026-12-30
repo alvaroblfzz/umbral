@@ -47,6 +47,7 @@ In the project folder:
 ```bash
 python3 -m unittest             # unit tests
 bash tests/check-lab.sh         # real scan, with the lab on
+sudo bash tests/try-system.sh kalilinux/kali-rolling   # everything, on a clean Kali
 ```
 
 A fix comes with a test that fails without it. One topic per pull request.

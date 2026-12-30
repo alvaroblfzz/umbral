@@ -1,6 +1,6 @@
 # Getting started: install Umbral, practise and use it
 
-This guide goes from a clean Arch Linux to your first real scan. You need no previous
+This guide goes from a clean Linux (Arch, Kali, Ubuntu or Debian) to your first real scan. You need no previous
 experience: every step says **what to type, where, and what you should see**.
 
 > ⚠️ Use Umbral only on machines you own or have written permission to test.
@@ -28,18 +28,24 @@ experience: every step says **what to type, where, and what you should see**.
 | Piece | What it is for | Where it comes from |
 |---|---|---|
 | **Umbral** | Runs the others and tells you where to start | this repository |
-| **Nmap** | Finds the open ports and the version of each service | `pacman` |
-| **smbclient** | Talks to Windows shared folders (SMB) | `pacman` |
+| **Nmap** | Finds the open ports and the version of each service | your system |
+| **smbclient** | Talks to Windows shared folders (SMB) | your system |
 | **ffuf** | Finds folders of a website that are not in sight | `install.sh` |
 | **Nuclei** | Looks for known flaws in websites | `install.sh` |
-| **Docker** | Runs the practice machine | `pacman` |
+| **Docker** | Runs the practice machine | your system |
 
-Everything runs on Linux. If your computer has Windows, use an Arch virtual machine: all the
-commands in this guide go **inside Arch**.
+"Your system" means its own package manager: `pacman` on Arch, `apt` on Kali, Ubuntu and
+Debian.
+
+Everything runs on Linux. If your computer has Windows, use a virtual machine with one of the
+four: all the commands in this guide go **inside it**.
 
 ---
 
 ## 2. Get the code
+
+If `git` is missing, install it first: `sudo pacman -S --needed git` on Arch, or
+`sudo apt update` and `sudo apt install git` on the others.
 
 ### If the repository is public
 
@@ -60,7 +66,8 @@ key: a pair of files that prove it is you.
    ssh-keygen -t ed25519
    ```
 
-   If it says `ssh-keygen: command not found`, install it with `sudo pacman -S --needed openssh`.
+   If it says `ssh-keygen: command not found`, install it with
+   `sudo pacman -S --needed openssh` (Arch) or `sudo apt install openssh-client` (the others).
    If it asks whether to overwrite a key, answer `n`: you already have one, so use it.
 
 2. Show the **public** half, the one ending in `.pub`, and copy the whole line:
@@ -97,15 +104,10 @@ You should see `umbral.py`, `install.sh` and `lab`, among others.
 
 ## 3. Install
 
-**Step 1.** See which programs you already have:
+**Step 1.** Install the programs it needs, with the block for your system. Those you already
+have are skipped.
 
-```bash
-pacman -Q python nmap smbclient git curl unzip docker docker-compose
-```
-
-Each missing one says `was not found`.
-
-**Step 2.** Install the missing ones. `--needed` skips those you already have:
+**Arch Linux**
 
 ```bash
 sudo pacman -S --needed python nmap smbclient git curl unzip docker docker-compose
@@ -115,7 +117,38 @@ sudo pacman -S --needed python nmap smbclient git curl unzip docker docker-compo
 > `sudo pacman -Syu`. On a virtual machine, take a snapshot first. Never use
 > `pacman -Sy package`: it leaves the system half updated.
 
-**Step 3.** Install Umbral. Go into its folder and run the installer, **without** `sudo`:
+**Kali Linux**
+
+```bash
+sudo apt update
+sudo apt install python3 nmap smbclient git curl unzip docker.io docker-compose
+```
+
+Kali may already bring Nmap, ffuf and others. The Docker package is `docker.io`: the one called
+`docker` is a different program.
+
+**Ubuntu** (24.04 or later)
+
+```bash
+sudo apt update
+sudo apt install python3 nmap smbclient git curl unzip docker.io docker-compose-v2
+```
+
+**Debian** (13 or later)
+
+```bash
+sudo apt update
+sudo apt install python3 nmap smbclient git curl unzip docker.io docker-compose
+```
+
+> **`sudo` does not work?** Debian does not set it up if you chose a password for `root` when
+> installing. Type `su -` and the `root` password, then `apt install sudo` and
+> `usermod -aG sudo YOUR-USER`. Log out and in again.
+
+**Already have Docker from docker.com?** Leave `docker.io` and the Compose package out of the
+command: yours is enough, and the two get in each other's way.
+
+**Step 2.** Install Umbral. Go into its folder and run the installer, **without** `sudo`:
 
 ```bash
 cd ~/umbral
@@ -131,7 +164,7 @@ It asks for your password (nothing shows while you type it, that is normal) and:
 
 What is already installed is skipped, so you can run it again safely.
 
-**Step 4.** The installer ends with this check. You can repeat it whenever you want with
+**Step 3.** The installer ends with this check. You can repeat it whenever you want with
 `umbral check`:
 
 ```
@@ -229,7 +262,8 @@ umbral lab down
 For example, a Hack The Box machine.
 
 **Step 1.** Connect to the lab's network. On Hack The Box, download your VPN file and leave
-this running in another terminal (`sudo pacman -S --needed openvpn` if it is missing):
+this running in another terminal (if it is missing: `sudo pacman -S --needed openvpn` on
+Arch, `sudo apt install openvpn` on the others):
 
 ```bash
 sudo openvpn your-file.ovpn
@@ -345,7 +379,10 @@ Run `umbral check` first: it finds most problems.
 | `Docker failed` | Docker is off | `sudo systemctl start docker` |
 | `Pool overlaps with other one on this address space` | Another Docker network uses the same addresses | `sudo docker network ls` shows them. Turn off the project it belongs to |
 | `FAILED` after `sha256sum` | The download is damaged or is not the official one | Run `bash install.sh` again. If it repeats, do not install it: open an issue |
-| Error 404 in `pacman` | Your package list is old | [See the note in step 2](#3-install) |
+| Error 404 in `pacman` | Your package list is old | [See the note for Arch](#3-install) |
+| `Unable to locate package` in `apt` | The package list is empty or old, or your system is older than the supported ones | `sudo apt update` and try again |
+| `sudo: command not found`, or `is not in the sudoers file` | Debian without `sudo` set up | [See the note for Debian](#3-install) |
+| `Docker or Docker Compose is missing` | The lab needs both | Run the command it shows |
 | There are no colours | The output is not a terminal, or `NO_COLOR` is set | Add `--color always` |
 
 ---
