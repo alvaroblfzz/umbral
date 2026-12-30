@@ -12,11 +12,11 @@
 </g>
 <rect x="760" y="70" width="456" height="220" rx="14" fill="#161827" stroke="#3a3e55"/>
 <circle cx="784" cy="92" r="5" fill="#ff7a6b"/><circle cx="802" cy="92" r="5" fill="#f5b94a"/><circle cx="820" cy="92" r="5" fill="#3fd2c0"/>
-<g font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" xml:space="preserve">
+<g font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16">
 <text x="784" y="132" fill="#ecebf5">$ umbral 172.30.99.10</text>
-<text x="784" y="168" fill="#ff7a6b" font-weight="700">21   HIGH  FTP</text><text x="956" y="168" fill="#3fd2c0" font-weight="700">&lt;- START HERE</text>
-<text x="784" y="196" fill="#ff7a6b" font-weight="700">445  HIGH  SMB</text>
-<text x="784" y="224" fill="#ff7a6b" font-weight="700">80   HIGH  Web</text>
-<text x="784" y="252" fill="#9aa0b8">22   INFO  SSH</text>
+<text x="784" y="168" fill="#ff7a6b" font-weight="700">21</text><text x="834" y="168" fill="#ff7a6b" font-weight="700">HIGH</text><text x="884" y="168" fill="#ff7a6b" font-weight="700">FTP</text><text x="956" y="168" fill="#3fd2c0" font-weight="700">&lt;- START HERE</text>
+<text x="784" y="196" fill="#ff7a6b" font-weight="700">445</text><text x="834" y="196" fill="#ff7a6b" font-weight="700">HIGH</text><text x="884" y="196" fill="#ff7a6b" font-weight="700">SMB</text>
+<text x="784" y="224" fill="#ff7a6b" font-weight="700">80</text><text x="834" y="224" fill="#ff7a6b" font-weight="700">HIGH</text><text x="884" y="224" fill="#ff7a6b" font-weight="700">Web</text>
+<text x="784" y="252" fill="#9aa0b8">22</text><text x="834" y="252" fill="#9aa0b8">INFO</text><text x="884" y="252" fill="#9aa0b8">SSH</text>
 </g>
 </svg>
