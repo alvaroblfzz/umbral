@@ -1,0 +1,40 @@
+name: tests
+
+# Unit tests, shell scripts and a real scan of the practice lab.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m unittest
+      - run: shellcheck install.sh lab/start.sh tests/check-lab.sh
+
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install what pacman would install on Arch
+        run: sudo apt-get update && sudo apt-get install -y nmap smbclient
+      - run: bash install.sh
+      - run: umbral lab up
+      - run: bash tests/check-lab.sh
+      - run: umbral lab down
+        if: always()

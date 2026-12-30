@@ -1,0 +1,12 @@
+name: Idea or improvement
+description: Something that would make Umbral more useful or easier to read.
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you would change and why. Umbral looks, but does not attack.
+    validations:
+      required: true

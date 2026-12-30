@@ -1,0 +1,7 @@
+# Never publish the IPs you test or what was found on them
+allowed.txt
+results/
+
+# Python temporary files
+__pycache__/
+*.pyc

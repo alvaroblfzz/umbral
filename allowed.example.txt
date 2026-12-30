@@ -1,0 +1,6 @@
+# IPs you have permission to test, one per line.
+# Anything after a hash sign is a comment.
+# The real file is allowed.txt, and it is never uploaded to GitHub.
+# "umbral allow IP" adds a line for you.
+
+172.30.99.10   # this project's Docker lab

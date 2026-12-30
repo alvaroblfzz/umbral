@@ -1,0 +1,17 @@
+# Vulnerable on purpose. Only this computer can reach it.
+name: umbral-lab
+services:
+  target:
+    build: .
+    container_name: umbral-target
+    init: true                       # collects finished processes; without it, vsftpd dies
+    networks:
+      lab:
+        ipv4_address: 172.30.99.10   # the same IP as in allowed.example.txt
+
+networks:
+  lab:
+    internal: true                   # no way out to the Internet or to your network
+    ipam:
+      config:
+        - subnet: 172.30.99.0/24

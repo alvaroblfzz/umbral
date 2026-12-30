@@ -1,0 +1,5 @@
+# Linux line endings (LF) everywhere, even when a file is edited on Windows.
+* text=auto eol=lf
+*.gif binary
+*.png binary
+*.svg text eol=lf

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<nmaprun>
+  <host>
+    <address addr="10.10.10.5" addrtype="ipv4"/>
+    <ports>
+      <port protocol="tcp" portid="443"><state state="open"/>
+        <service name="http" product="nginx" version="1.24.0" tunnel="ssl"/></port>
+      <port protocol="tcp" portid="21"><state state="open"/>
+        <service name="ftp" product="vsftpd" version="2.3.4" ostype="Unix"/></port>
+      <port protocol="tcp" portid="25"><state state="closed"/></port>
+      <port protocol="tcp" portid="9999"><state state="open"/></port>
+    </ports>
+  </host>
+</nmaprun>
