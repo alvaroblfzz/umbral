@@ -334,9 +334,10 @@ Something does not work? Run `umbral check`, look at
 [If something fails](docs/getting-started.md#8-if-something-fails), and if that does not
 help, open an issue: [CONTRIBUTING.md](CONTRIBUTING.md) says what to include.
 
-## Author
+## Authors
 
-Álvaro Berná ([@alvaroblfzz](https://github.com/alvaroblfzz)).
+[Álvaro Berná](https://github.com/alvaroblfzz), with [Aleix Pascual](https://github.com/apascual-sec) as
+collaborator.
 
 ## License
 
