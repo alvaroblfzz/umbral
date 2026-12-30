@@ -378,8 +378,7 @@ help, open an issue: [CONTRIBUTING.md](CONTRIBUTING.md) says what to include.
 ## Authors
 
 [Álvaro Berná](https://github.com/alvaroblfzz), with [Aleix Pascual](https://github.com/apascual-sec) as
-collaborator. The documentation follows the structure of
-[Tenant 0](https://github.com/apascual-sec/tenant-0-prolab), the lab they built together.
+collaborator.
 
 ## License
 
