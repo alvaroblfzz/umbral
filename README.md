@@ -376,8 +376,8 @@ help, open an issue: [CONTRIBUTING.md](CONTRIBUTING.md) says what to include.
 
 ## Authors
 
-[Álvaro Berná](https://github.com/alvaroblfzz), with [Aleix Pascual](https://github.com/apascual-sec) as
-collaborator.
+- **Author:** [Álvaro Berná](https://github.com/alvaroblfzz)
+- **Co-author:** [Aleix Pascual](https://github.com/apascual-sec)
 
 ## License
 
