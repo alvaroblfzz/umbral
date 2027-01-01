@@ -118,8 +118,7 @@ bash install.sh
 ```
 
 Run `install.sh` **without** `sudo`. It ends by checking everything, and each line should
-say `[OK]`. While the repository is private, `git clone` needs your GitHub account:
-[how to clone it](docs/getting-started.md#2-get-the-code).
+say `[OK]`.
 
 **3. Practise.** Turn on Docker and the practice machine, and scan it:
 

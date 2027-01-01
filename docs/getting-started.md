@@ -47,45 +47,11 @@ four: all the commands in this guide go **inside it**.
 If `git` is missing, install it first: `sudo pacman -S --needed git` on Arch, or
 `sudo apt update` and `sudo apt install git` on the others.
 
-### If the repository is public
-
 In any folder:
 
 ```bash
 git clone https://github.com/alvaroblfzz/umbral.git ~/umbral
 ```
-
-### If the repository is private
-
-GitHub does not accept your account password in the terminal. The simplest way is an SSH
-key: a pair of files that prove it is you.
-
-1. Create the key. Press Enter to accept the folder, and choose a passphrase:
-
-   ```bash
-   ssh-keygen -t ed25519
-   ```
-
-   If it says `ssh-keygen: command not found`, install it with
-   `sudo pacman -S --needed openssh` (Arch) or `sudo apt install openssh-client` (the others).
-   If it asks whether to overwrite a key, answer `n`: you already have one, so use it.
-
-2. Show the **public** half, the one ending in `.pub`, and copy the whole line:
-
-   ```bash
-   cat ~/.ssh/id_ed25519.pub
-   ```
-
-3. On GitHub, open [Settings → SSH and GPG keys → New SSH key](https://github.com/settings/ssh/new),
-   paste the line and save. Never share the other file, the one without `.pub`.
-
-4. Clone the repository. The first time it asks whether you trust `github.com`: compare the
-   fingerprint with [the official ones](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
-   and type `yes`.
-
-   ```bash
-   git clone git@github.com:alvaroblfzz/umbral.git ~/umbral
-   ```
 
 ### Without git
 
